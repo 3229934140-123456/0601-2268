@@ -1,0 +1,326 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  height: 100vh;
+  background: $color-bg-page;
+  display: flex;
+  flex-direction: column;
+}
+
+.mapContainer {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(180deg, #e3f2fd 0%, #b3e5fc 50%, #81d4fa 100%);
+  overflow: hidden;
+}
+
+.mapBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 40%, rgba(30, 136, 229, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(0, 172, 193, 0.1) 0%, transparent 50%),
+    linear-gradient(135deg, #e1f5fe 0%, #b2ebf2 50%, #80deea 100%);
+}
+
+.waterPattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.3;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40rpx,
+      rgba(255, 255, 255, 0.3) 40rpx,
+      rgba(255, 255, 255, 0.3) 42rpx
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60rpx,
+      rgba(255, 255, 255, 0.2) 60rpx,
+      rgba(255, 255, 255, 0.2) 62rpx
+    );
+}
+
+.dockArea {
+  position: absolute;
+  background: linear-gradient(180deg, #90a4ae 0%, #78909c 100%);
+  border-radius: 8rpx;
+}
+
+.dock1 {
+  top: 20%;
+  left: 15%;
+  width: 120rpx;
+  height: 200rpx;
+}
+
+.dock2 {
+  top: 25%;
+  right: 15%;
+  width: 100rpx;
+  height: 180rpx;
+}
+
+.dock3 {
+  bottom: 25%;
+  left: 20%;
+  width: 140rpx;
+  height: 100rpx;
+}
+
+.anchorage {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 160rpx;
+  height: 160rpx;
+  border: 2rpx dashed rgba(255, 125, 0, 0.6);
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 125, 0, 0.08);
+}
+
+.anchorageText {
+  font-size: $font-size-xs;
+  color: $color-warning;
+  font-weight: $font-weight-medium;
+}
+
+.channelLine {
+  position: absolute;
+  height: 4rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 2rpx;
+}
+
+.channel1 {
+  top: 35%;
+  left: 25%;
+  right: 25%;
+}
+
+.channel2 {
+  top: 50%;
+  left: 30%;
+  width: 40%;
+  transform: rotate(-15deg);
+}
+
+.taskMarker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -100%);
+  z-index: 10;
+}
+
+.markerPin {
+  width: 64rpx;
+  height: 64rpx;
+  background: $color-primary-gradient;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(30, 136, 229, 0.4);
+}
+
+.markerIcon {
+  font-size: 28rpx;
+  transform: rotate(45deg);
+}
+
+.markerLabel {
+  margin-top: 8rpx;
+  padding: 4rpx 12rpx;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: $radius-xs;
+  color: #fff;
+  font-size: 20rpx;
+  white-space: nowrap;
+}
+
+.tugMarker {
+  position: absolute;
+  width: 48rpx;
+  height: 48rpx;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+}
+
+.tugIcon {
+  width: 100%;
+  height: 100%;
+  background: $color-success;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 180, 42, 0.4);
+  border: 3rpx solid #fff;
+}
+
+.tugPulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: rgba(0, 180, 42, 0.3);
+  transform: translate(-50%, -50%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+.toolBar {
+  position: absolute;
+  right: $spacing-md;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  z-index: 20;
+}
+
+.toolBtn {
+  width: 72rpx;
+  height: 72rpx;
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+.toolIcon {
+  font-size: 32rpx;
+}
+
+.alertBanner {
+  position: absolute;
+  top: $spacing-md;
+  left: $page-padding;
+  right: $page-padding;
+  background: rgba(255, 125, 0, 0.95);
+  border-radius: $radius-md;
+  padding: $spacing-sm $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  z-index: 20;
+  backdrop-filter: blur(10rpx);
+}
+
+.alertIcon {
+  font-size: 32rpx;
+}
+
+.alertText {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+}
+
+.bottomSheet {
+  background: $color-bg-card;
+  border-radius: $radius-xl $radius-xl 0 0;
+  padding: $spacing-md $page-padding;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.08);
+  max-height: 40vh;
+}
+
+.sheetHeader {
+  display: flex;
+  justify-content: center;
+  margin-bottom: $spacing-sm;
+}
+
+.sheetHandle {
+  width: 80rpx;
+  height: 8rpx;
+  background: $color-border;
+  border-radius: 4rpx;
+}
+
+.sheetTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.taskCardsRow {
+  display: flex;
+  gap: $spacing-sm;
+  overflow-x: auto;
+  padding-bottom: $spacing-sm;
+}
+
+.miniTaskCard {
+  flex-shrink: 0;
+  width: 300rpx;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  border: 2rpx solid transparent;
+  transition: all $transition-base;
+
+  &.active {
+    border-color: $color-primary;
+    background: rgba(30, 136, 229, 0.05);
+  }
+}
+
+.miniTaskNo {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.miniShipName {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.miniTaskInfo {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  display: block;
+}

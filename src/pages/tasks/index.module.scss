@@ -1,0 +1,147 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+}
+
+.header {
+  background: $color-primary-gradient;
+  padding: $spacing-lg $page-padding $spacing-xl;
+  position: relative;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+}
+
+.greeting {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+}
+
+.roleSwitch {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-round;
+  padding: 8rpx 20rpx;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.roleText {
+  font-size: $font-size-sm;
+  color: $color-text-white;
+}
+
+.roleIcon {
+  font-size: $font-size-md;
+}
+
+.statsRow {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.statsCard {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  text-align: center;
+  backdrop-filter: blur(10rpx);
+}
+
+.statsNumber {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  line-height: 1.2;
+  display: block;
+}
+
+.statsLabel {
+  font-size: $font-size-xs;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 4rpx;
+  display: block;
+}
+
+.filterSection {
+  padding: $spacing-md $page-padding;
+  background: $color-bg-page;
+}
+
+.filterScroll {
+  white-space: nowrap;
+}
+
+.filterItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 32rpx;
+  border-radius: $radius-button;
+  margin-right: $spacing-sm;
+  background: $color-bg-card;
+  transition: all $transition-base;
+
+  &.active {
+    background: $color-primary-gradient;
+    .filterText {
+      color: $color-text-white;
+    }
+  }
+}
+
+.filterText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+}
+
+.taskList {
+  padding: 0 $page-padding $spacing-xl;
+}
+
+.emptyState {
+  padding: $spacing-xxl $page-padding;
+  text-align: center;
+}
+
+.emptyText {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+}
+
+.fab {
+  position: fixed;
+  right: $spacing-lg;
+  bottom: 180rpx;
+  width: 104rpx;
+  height: 104rpx;
+  background: $color-primary-gradient;
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(30, 136, 229, 0.4);
+  z-index: 100;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+.fabIcon {
+  font-size: 56rpx;
+  color: $color-text-white;
+  font-weight: $font-weight-light;
+  line-height: 1;
+}

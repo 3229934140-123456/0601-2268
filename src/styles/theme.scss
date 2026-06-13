@@ -1,0 +1,43 @@
+// ============================================
+// 主题配色变量 - 水路运输拖轮调派 App
+// ============================================
+
+// 品牌主题色：海洋蓝色系
+$color-primary: #1e88e5;
+$color-primary-light: #42a5f5;
+$color-primary-dark: #1565c0;
+$color-primary-gradient: linear-gradient(135deg, #1e88e5 0%, #00acc1 100%);
+
+// 辅助色
+$color-secondary: #00acc1;
+$color-secondary-light: #26c6da;
+
+// 功能色
+$color-success: #00b42a;
+$color-warning: #ff7d00;
+$color-error: #f53f3f;
+$color-info: #1e88e5;
+
+// 任务状态色
+$color-status-pending: #ff7d00;
+$color-status-accepted: #1e88e5;
+$color-status-progress: #00acc1;
+$color-status-completed: #00b42a;
+$color-status-cancelled: #86909c;
+
+// 背景色
+$color-bg-page: #f5f7fa;
+$color-bg-card: #ffffff;
+$color-bg-hover: #f2f3f5;
+$color-bg-tag: rgba(30, 136, 229, 0.08);
+
+// 文本色
+$color-text-primary: #1d2129;
+$color-text-secondary: #4e5969;
+$color-text-tertiary: #86909c;
+$color-text-disabled: #c9cdd4;
+$color-text-white: #ffffff;
+
+// 边框色
+$color-border: #e5e6eb;
+$color-divider: #f2f3f5;

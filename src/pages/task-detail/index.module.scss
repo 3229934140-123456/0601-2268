@@ -1,0 +1,432 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 160rpx;
+}
+
+.headerCard {
+  background: $color-primary-gradient;
+  padding: $spacing-xl $page-padding;
+  color: $color-text-white;
+}
+
+.taskNo {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-sm;
+  display: block;
+}
+
+.taskTypeBadge {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  margin-bottom: $spacing-md;
+}
+
+.shipInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.shipName {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+}
+
+.shipDetail {
+  font-size: $font-size-sm;
+  opacity: 0.85;
+  margin-top: 4rpx;
+}
+
+.statusBadge {
+  margin-left: auto;
+  padding: 8rpx 20rpx;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.infoSection {
+  margin: $spacing-md $page-padding;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.sectionTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.titleIcon {
+  font-size: $font-size-md;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-md;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.infoLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.infoValue {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+}
+
+.timeline {
+  position: relative;
+  padding-left: $spacing-lg;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 16rpx;
+  top: 8rpx;
+  bottom: 8rpx;
+  width: 4rpx;
+  background: $color-divider;
+}
+
+.timelineItem {
+  position: relative;
+  padding-bottom: $spacing-lg;
+  padding-left: $spacing-md;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.timelineDot {
+  position: absolute;
+  left: -40rpx;
+  top: 4rpx;
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background: $color-border;
+  border: 4rpx solid $color-bg-card;
+  z-index: 1;
+
+  &.completed {
+    background: $color-success;
+  }
+
+  &.current {
+    background: $color-primary;
+    box-shadow: 0 0 0 6rpx rgba(30, 136, 229, 0.2);
+  }
+}
+
+.nodeContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.nodeInfo {
+  flex: 1;
+}
+
+.nodeTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-bottom: 4rpx;
+  display: block;
+
+  &.muted {
+    color: $color-text-tertiary;
+  }
+}
+
+.nodeTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  display: block;
+}
+
+.nodeRemark {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-top: $spacing-sm;
+  padding: $spacing-sm;
+  background: $color-bg-page;
+  border-radius: $radius-sm;
+  line-height: 1.5;
+}
+
+.nodeAction {
+  padding: 8rpx 20rpx;
+  background: $color-primary-gradient;
+  border-radius: $radius-button;
+  flex-shrink: 0;
+  margin-left: $spacing-md;
+}
+
+.nodeActionText {
+  font-size: $font-size-xs;
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+}
+
+.nodeAction.disabled {
+  background: $color-bg-page;
+  .nodeActionText {
+    color: $color-text-disabled;
+  }
+}
+
+.tugList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.tugItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-sm;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+}
+
+.tugIcon {
+  width: 64rpx;
+  height: 64rpx;
+  background: $color-primary-gradient;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
+
+.tugInfo {
+  flex: 1;
+}
+
+.tugName {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  display: block;
+}
+
+.tugDetail {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.tugStatus {
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+
+  &.idle {
+    background: rgba(0, 180, 42, 0.1);
+    color: $color-success;
+  }
+
+  &.working {
+    background: rgba(30, 136, 229, 0.1);
+    color: $color-primary;
+  }
+}
+
+.mediaSection {
+  margin: $spacing-md $page-padding;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.mediaGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.mediaItem {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: $radius-md;
+  overflow: hidden;
+  position: relative;
+  background: $color-bg-page;
+}
+
+.mediaImage {
+  width: 100%;
+  height: 100%;
+}
+
+.mediaVoice {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+}
+
+.voiceIcon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+.voiceDuration {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.mediaUpload {
+  width: 160rpx;
+  height: 160rpx;
+  border: 2rpx dashed $color-border;
+  border-radius: $radius-md;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.uploadIcon {
+  font-size: 36rpx;
+  color: $color-text-tertiary;
+}
+
+.uploadText {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.fuelInput {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+}
+
+.fuelValue {
+  flex: 1;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  text-align: center;
+}
+
+.fuelUnit {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.fuelBtn {
+  width: 64rpx;
+  height: 64rpx;
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-lg;
+  color: $color-text-secondary;
+}
+
+.anomalyText {
+  width: 100%;
+  min-height: 160rpx;
+  padding: $spacing-md;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.6;
+}
+
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: $color-bg-card;
+  padding: $spacing-md $page-padding;
+  padding-bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom));
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+  z-index: 100;
+  display: flex;
+  gap: $spacing-md;
+}
+
+.barBtn {
+  flex: 1;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-button;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+
+  &.secondary {
+    background: $color-bg-page;
+    border: 1rpx solid $color-border;
+  }
+
+  &.primary {
+    background: $color-primary-gradient;
+  }
+}
+
+.barBtnText {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+
+  &.secondary {
+    color: $color-text-secondary;
+  }
+
+  &.primary {
+    color: $color-text-white;
+  }
+}
